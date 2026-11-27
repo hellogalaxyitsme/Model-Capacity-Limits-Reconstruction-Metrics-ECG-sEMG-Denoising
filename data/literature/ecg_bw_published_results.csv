@@ -1,0 +1,11 @@
+source,model,params,SSD_mean,SSD_sd,MAD_mean,MAD_sd,PRD_mean,PRD_sd,COS_SIM_mean,COS_SIM_sd,note
+DeepFilter repo results.txt (Romero et al. 2021),FIR Filter,,47.464,88.496,0.676,0.572,66.158,22.104,0.692,0.216,pooled noise versions 1+2
+DeepFilter repo results.txt (Romero et al. 2021),IIR Filter,,35.645,70.189,0.594,0.532,61.125,23.220,0.736,0.208,pooled noise versions 1+2
+DeepFilter repo results.txt (Romero et al. 2021),DRNN,,6.702,11.316,0.480,0.340,50.035,24.802,0.878,0.126,pooled noise versions 1+2
+DeepFilter repo results.txt (Romero et al. 2021),FCN-DAE,,10.633,14.417,0.598,0.381,94.504,70.717,0.770,0.171,pooled noise versions 1+2
+DeepFilter repo results.txt (Romero et al. 2021),Multibranch LANLD,,5.203,7.915,0.386,0.283,50.445,29.598,0.897,0.097,pooled noise versions 1+2; best DeepFilter model
+DeScoD-ECG arXiv:2208.00542v2 Table II (Li et al. 2023),CGAN,4890000,7.834,13.224,0.442,0.323,57.133,41.816,0.852,0.141,params from Table VII
+DeScoD-ECG arXiv:2208.00542v2 Table II (Li et al. 2023),DeScoD-ECG 1-shot,1220000,4.912,7.822,0.369,0.289,44.218,27.980,0.904,0.113,params from Table VII
+DeScoD-ECG arXiv:2208.00542v2 Table II (Li et al. 2023),DeScoD-ECG 3-shot,1220000,4.057,6.202,0.340,0.266,41.523,26.169,0.920,0.095,average of 3 samples
+DeScoD-ECG arXiv:2208.00542v2 Table II (Li et al. 2023),DeScoD-ECG 5-shot,1220000,3.887,5.911,0.334,0.261,40.987,26.562,0.923,0.091,average of 5 samples
+DeScoD-ECG arXiv:2208.00542v2 Table II (Li et al. 2023),DeScoD-ECG 10-shot,1220000,3.771,5.713,0.329,0.258,40.527,26.258,0.926,0.087,average of 10 samples

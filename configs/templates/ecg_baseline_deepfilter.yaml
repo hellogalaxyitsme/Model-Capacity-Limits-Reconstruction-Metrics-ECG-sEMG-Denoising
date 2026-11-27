@@ -1,0 +1,17 @@
+model_type: deepfilter_lanld
+data: data/prepared/qtdb_nstdb_deepfilter_bw_nv1
+output_dir: runs/ecg/ecg_bw_deepfilter_lanld_seed42
+fs: 360
+epochs: 25
+batch_size: 256
+lr: 0.001
+weight_decay: 0.0001
+grad_clip: 1.0
+warmup_epochs: 3
+seed: 42
+alpha: 0.0
+beta: 0.0
+gamma: 0.0
+eta: 0.0
+snr_min: -12.0
+snr_max: 2.0
