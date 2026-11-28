@@ -1,4 +1,4 @@
-"""Model definitions for the EEG denoising benchmark utility."""
+"""Model definitions for the ECG and sEMG denoising benchmark."""
 
 from .controlled_backbone import (
     DSConv1D,
