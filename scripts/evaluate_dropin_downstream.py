@@ -54,7 +54,8 @@ def run_mitbih_dropin(mit_dir: Path, runs_dir: Path, widths: list[int], seeds: l
         rows.append({"dataset": "MIT-BIH_DS2", "record": r, "condition": "raw", "width": 0, "seed": 0, "accuracy": acc})
 
     # Drop-in denoised test
-    for w, s, cdir in checkpoint_dirs(runs_dir, widths, seeds):
+    for item in checkpoint_dirs(runs_dir, widths, seeds):
+        w, s, cdir = item["width"], item["seed"], item["run_dir"]
         m = load_denoiser(cdir, dev)
         for r in DS2:
             xh = denoise_360(m, data[r]["x"], dev)
@@ -76,10 +77,11 @@ def run_db2_dropin(db2_dir: Path, nsrd_dir: Path, nstdb_dir: Path, runs_dir: Pat
                 if (d / "best.pt").exists():
                     models[(fold, w, s)] = load_model(d, dev)
 
+    bank = NoiseBank(nsrd_dir, nstdb_dir, "test", np.random.default_rng(0))
     states = ["clean"] + [f"snr{int(v)}" for v in snrs]
     rows = []
     for subj in range(1, 41):
-        emg, lab, rep = load_emg(db2_dir, subj, exercise=1)
+        emg, lab, rep = load_emg(db2_dir, subj, 1, list(range(12)))
         fold = "B" if subj <= 20 else "A"
         # Fit classifiers ONCE on unmodified clean training reps (realistic drop-in fixed decoder)
         trm = np.isin(rep, TRAIN_REPS)
@@ -94,7 +96,7 @@ def run_db2_dropin(db2_dir: Path, nsrd_dir: Path, nstdb_dir: Path, runs_dir: Pat
                 inp = emg
             else:
                 sv = float(st.replace("snr", ""))
-                bank = NoiseBank(nsrd_dir, nstdb_dir, split="test", seed=10000 + subj * 100 + int(sv) + 50)
+                bank.rng = np.random.default_rng([subj, int(sv) + 100])
                 inp = contaminate(emg, sv, bank)
             # Raw-input evaluated by clean-trained fixed decoder
             Fi, Li, Ri = td_features(inp, lab, rep, thr_clean)

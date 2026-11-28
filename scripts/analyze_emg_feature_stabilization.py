@@ -106,16 +106,17 @@ def main() -> None:
                 if (d / "best.pt").exists():
                     models[(fold, w, s)] = load_model(d, dev)
 
+    bank = NoiseBank(a.nsrd_dir, a.nstdb_dir, "test", np.random.default_rng(0))
     rows = []
     for subj in range(lo, hi + 1):
-        emg, lab, rep = load_emg(a.db2_dir, subj, exercise=1)
+        emg, lab, rep = load_emg(a.db2_dir, subj, 1, list(range(12)))
         fold = "B" if subj <= 20 else "A"
         for st in states:
             if st == "clean":
                 inp = emg
             else:
                 snr_val = float(st.replace("snr", ""))
-                bank = NoiseBank(a.nsrd_dir, a.nstdb_dir, split="test", seed=10000 + subj * 100 + int(snr_val) + 50)
+                bank.rng = np.random.default_rng([subj, int(snr_val) + 100])
                 inp = contaminate(emg, snr_val, bank)
             for rec in extract_subject_stats(inp, lab, rep):
                 rows.append({"subject": subj, "input_state": st, "condition": "input", "width": 0, "seed": 0, **rec})
