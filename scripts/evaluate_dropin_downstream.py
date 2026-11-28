@@ -40,7 +40,7 @@ def run_mitbih_dropin(mit_dir: Path, runs_dir: Path, widths: list[int], seeds: l
     data = load_records(mit_dir)
     X_tr, y_tr = [], []
     for r in DS1:
-        f, y, _ = beat_features(data[r]["x"], data[r]["samples"], data[r]["labels"])
+        f, y = beat_features(data[r]["x"], data[r]["samples"], data[r]["labels"])
         X_tr.append(f); y_tr.append(y)
     X_tr = np.vstack(X_tr); y_tr = np.concatenate(y_tr)
     clf = make_pipeline(StandardScaler(), LinearDiscriminantAnalysis(solver="lsqr", shrinkage="auto"))
@@ -49,7 +49,7 @@ def run_mitbih_dropin(mit_dir: Path, runs_dir: Path, widths: list[int], seeds: l
     rows = []
     # Raw baseline
     for r in DS2:
-        f, y, _ = beat_features(data[r]["x"], data[r]["samples"], data[r]["labels"])
+        f, y = beat_features(data[r]["x"], data[r]["samples"], data[r]["labels"])
         acc = float((clf.predict(f) == y).mean())
         rows.append({"dataset": "MIT-BIH_DS2", "record": r, "condition": "raw", "width": 0, "seed": 0, "accuracy": acc})
 
@@ -59,7 +59,7 @@ def run_mitbih_dropin(mit_dir: Path, runs_dir: Path, widths: list[int], seeds: l
         m = load_denoiser(cdir, dev)
         for r in DS2:
             xh = denoise_360(m, data[r]["x"], dev)
-            f, y, _ = beat_features(xh, data[r]["samples"], data[r]["labels"])
+            f, y = beat_features(xh, data[r]["samples"], data[r]["labels"])
             acc = float((clf.predict(f) == y).mean())
             rows.append({"dataset": "MIT-BIH_DS2", "record": r, "condition": f"base{w}_seed{s}",
                          "width": w, "seed": s, "accuracy": acc})
