@@ -105,7 +105,9 @@ python scripts/train_ecg_ptbxl_xresnet.py --ptbxl-dir data/raw/ptb-xl --denoiser
 python scripts/evaluate_ecg_cinc2017.py --cinc-dir data/raw/cinc2017 --denoiser-runs runs/ecg_continuous --out-dir results/cinc2017
 python scripts/evaluate_ecg_cpsc2018.py --cpsc-dir data/raw/cpsc2018 --denoiser-runs runs/ecg_continuous --out-dir results/cpsc2018
 python scripts/evaluate_ecg_mitbih_downstream.py --mitbih-dir data/raw/mit-bih-arrhythmia --denoiser-runs runs/ecg_continuous --out-dir results/mitbih
+python scripts/evaluate_ecg_classical_downstream.py --ptbxl-dir data/raw/ptb-xl --cinc-dir data/raw/cinc2017 --out-dir results/ecg_classical_downstream
 python scripts/evaluate_emg_gesture.py --db2-dir data/raw/NinaPro_DB2 --nsrd-dir data/raw/nsrd --nstdb-dir data/raw/nstdb --denoiser-runs runs/emg_mixed --out-dir results/db2_gesture
+python scripts/evaluate_emg_dropin_and_smoothing_controls.py --db2-dir data/raw/NinaPro_DB2 --nsrd-dir data/raw/nsrd --nstdb-dir data/raw/nstdb --denoiser-runs runs/emg_mixed --out-dir results/db2_dropin_smoothing
 python scripts/evaluate_emg_grabmyo.py --grabmyo-dir data/raw/grabmyo --denoiser-runs runs/emg_mixed --out-dir results/grabmyo
 
 python scripts/analyze_emg_metric_utility.py --acc results/db2_gesture/emg_gesture_per_subject.csv --recon results/db2_gesture/emg_gesture_recon.csv --out-dir results/emg_mu
